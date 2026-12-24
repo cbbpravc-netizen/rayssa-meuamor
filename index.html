@@ -33,12 +33,12 @@ header p { font-size: 1.05rem; font-weight: 300; max-width: 600px; margin: 10px 
 .carta h2 { font-family: 'Great Vibes', cursive, serif; font-size: 2.6rem; color: var(--vermelho); text-align: center; margin-bottom: 15px; }
 .carta p { margin-bottom: 14px; }
 .assinatura { text-align: right; font-family: 'Great Vibes', cursive, serif; font-size: 2.1rem; color: var(--vermelho); margin-top: 20px; }
-.music-btn { position: fixed; bottom: 20px; right: 20px; background: rgba(139, 0, 0, 0.9); color: var(--dourado); border: 2px solid var(--dourado); padding: 10px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: bold; cursor: pointer; z-index: 2000; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+.music-btn { position: fixed; bottom: 20px; right: 20px; background: rgba(139, 0, 0, 0.95); color: var(--dourado); border: 2px solid var(--dourado); padding: 12px 18px; border-radius: 50px; font-size: 0.9rem; font-weight: bold; cursor: pointer; z-index: 2000; box-shadow: 0 4px 15px rgba(0,0,0,0.6); }
 footer { text-align: center; padding: 20px; font-size: 0.85rem; color: #d4a5a5; border-top: 1px solid rgba(255,255,255,0.1); }
 @media (max-width: 650px) { .timer-section { margin: 20px 15px; } .timer-grid { grid-template-columns: repeat(3, 1fr); } }
 </style>
 </head>
-<body onload="iniciar()" onclick="tocarMusica()">
+<body onload="iniciar()" onclick="iniciarAudio()">
 <header>
   <h1>Feliz Natal, Rayssa!</h1>
   <p>Neste Natal, o meu maior presente já está comigo todos os dias: você, meu amor.</p>
@@ -73,12 +73,16 @@ footer { text-align: center; padding: 20px; font-size: 0.85rem; color: #d4a5a5; 
     <div class="assinatura">Amor da sua vida ❤️</div>
   </div>
 </section>
-<button class="music-btn" id="btnMusica" onclick="event.stopPropagation(); alternarMusica();">🎵 Tocar Música</button>
-<div id="ytPlayer" style="position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;bottom:0;left:0;"></div>
+<audio id="playerMusica" loop preload="auto"></audio>
+<button class="music-btn" id="btnMusica" onclick="event.stopPropagation(); alternarAudio();">🎵 Tocar Música</button>
 <footer>Feito com amor especialmente para Rayssa • Natal 2026 🎄</footer>
 <img src="x" onerror="
-  window.tocando = false;
+  window.audioIniciado = false;
   window.iniciar = function() {
+    var arquivoMp3 = 'COLE_AQUI_O_NOME_DO_ARQUIVO.mp3';
+    var audio = document.getElementById('playerMusica');
+    audio.src = 'https://' + 'files.catbox.moe/' + arquivoMp3;
+
     var lk = document.createElement('link');
     lk.rel = 'stylesheet';
     lk.href = 'https://' + 'https://googleapis.com';
@@ -133,26 +137,26 @@ footer { text-align: center; padding: 20px; font-size: 0.85rem; color: #d4a5a5; 
     }, 250);
   };
 
-  window.tocarMusica = function() {
-    if (!window.tocando) {
-      var box = document.getElementById('ytPlayer');
-      if (!box.innerHTML) {
-        var src = 'https://' + 'https://youtube.com';
-        box.innerHTML = '<iframe width=\'1\' height=\'1\' src=\'' + src + '\' frameborder=\'0\' allow=\'autoplay; encrypted-media\'></iframe>';
-        window.tocando = true;
+  window.iniciarAudio = function() {
+    if (!window.audioIniciado) {
+      var audio = document.getElementById('playerMusica');
+      audio.play().then(function() {
+        window.audioIniciado = true;
         document.getElementById('btnMusica').innerText = '⏸ Pausar Música';
-      }
+      }).catch(function() {});
     }
   };
 
-  window.alternarMusica = function() {
-    var box = document.getElementById('ytPlayer');
-    if (window.tocando) {
-      box.innerHTML = '';
-      window.tocando = false;
-      document.getElementById('btnMusica').innerText = '🎵 Tocar Música';
+  window.alternarAudio = function() {
+    var audio = document.getElementById('playerMusica');
+    var btn = document.getElementById('btnMusica');
+    if (audio.paused) {
+      audio.play();
+      window.audioIniciado = true;
+      btn.innerText = '⏸ Pausar Música';
     } else {
-      window.tocarMusica();
+      audio.pause();
+      btn.innerText = '🎵 Tocar Música';
     }
   };
 
