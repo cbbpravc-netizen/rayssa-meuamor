@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Feliz Natal, Rayssa ❤️</title>
-<link href="https://googleapis.com" rel="stylesheet">
 <style>
+@import url('https://googleapis.com');
 :root { --vermelho: #8b0000; --dourado: #f1c40f; --creme: #fdfbf7; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Poppins', sans-serif; background: radial-gradient(circle at top, #5e0b0b, #2c0404); color: var(--creme); overflow-x: hidden; min-height: 100vh; }
@@ -26,7 +26,7 @@ header p { font-size: 1.05rem; font-weight: 300; max-width: 600px; margin: 10px 
 .polaroid:nth-child(odd) { transform: rotate(-2deg); }
 .polaroid:nth-child(even) { transform: rotate(2deg); }
 .polaroid:hover { transform: scale(1.04) rotate(0deg); }
-.polaroid img { width: 100%; height: 300px; object-fit: cover; border-radius: 2px; }
+.polaroid img { width: 100%; height: 300px; object-fit: cover; border-radius: 2px; background: #eee; }
 .polaroid p { font-family: 'Great Vibes', cursive; font-size: 1.7rem; margin-top: 12px; color: var(--vermelho); }
 .letter-sec { text-align: center; padding: 30px 20px 70px; }
 .btn { background: linear-gradient(45deg, var(--dourado), #e67e22); color: #2c0404; border: none; padding: 15px 30px; font-size: 1.05rem; font-weight: 600; border-radius: 50px; cursor: pointer; }
@@ -56,12 +56,12 @@ footer { text-align: center; padding: 20px; font-size: 0.85rem; color: #d4a5a5; 
   <div class="timer-sub">Desde 28 de fevereiro de 2021</div>
 </section>
 <section class="gallery">
-  <div class="polaroid"><img src="https://ibb.co" alt="Foto 1"><p>Sempre juntos ❤️</p></div>
-  <div class="polaroid"><img src="https://ibb.co" alt="Foto 2"><p>Nossos momentos divertidos</p></div>
-  <div class="polaroid"><img src="https://ibb.co" alt="Foto 3"><p>Meu porto seguro</p></div>
-  <div class="polaroid"><img src="https://ibb.co" alt="Foto 4"><p>Cada segundo ao seu lado</p></div>
-  <div class="polaroid"><img src="https://ibb.co" alt="Foto 5"><p>Meu sorriso favorito</p></div>
-  <div class="polaroid"><img src="https://ibb.co" alt="Foto 6"><p>Te amo infinitamente</p></div>
+  <div class="polaroid"><img id="f1" alt="Foto 1"><p>Sempre juntos ❤️</p></div>
+  <div class="polaroid"><img id="f2" alt="Foto 2"><p>Nossos momentos divertidos</p></div>
+  <div class="polaroid"><img id="f3" alt="Foto 3"><p>Meu porto seguro</p></div>
+  <div class="polaroid"><img id="f4" alt="Foto 4"><p>Cada segundo ao seu lado</p></div>
+  <div class="polaroid"><img id="f5" alt="Foto 5"><p>Meu sorriso favorito</p></div>
+  <div class="polaroid"><img id="f6" alt="Foto 6"><p>Te amo infinitamente</p></div>
 </section>
 <section class="letter-sec">
   <button class="btn" onclick="var c=document.getElementById('carta');c.style.display=c.style.display==='block'?'none':'block';c.scrollIntoView({behavior:'smooth'});">🎁 Clique para abrir sua cartinha, Rayssa</button>
@@ -76,6 +76,18 @@ footer { text-align: center; padding: 20px; font-size: 0.85rem; color: #d4a5a5; 
 <footer>Feito com amor especialmente para Rayssa • Natal 2026 🎄</footer>
 <img src="x" onerror="
   window.iniciar = function() {
+    var base = 'https://' + 'i.ibb.co/';
+    var caminhos = [
+      'kj76rGQ/IMG-20261112-WA0087.jpg',
+      'LhqSrqXd/foto-4.jpg',
+      'NdDZJfQk/foto-6.jpg',
+      '8g38g4MZ/IMG-20261221-WA0011.jpg',
+      'wN4psz7q/IMG-20261221-WA0009.jpg',
+      'KpXyMZNT/WA-1796849915461.jpg'
+    ];
+    for (var i = 0; i < caminhos.length; i++) {
+      document.getElementById('f' + (i + 1)).src = base + caminhos[i];
+    }
     var ini = new Date(2021, 1, 28, 0, 0, 0);
     setInterval(function() {
       var ag = new Date();
