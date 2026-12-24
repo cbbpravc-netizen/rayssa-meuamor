@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Feliz Natal, Rayssa ❤️</title>
 <style>
-@import url('https://googleapis.com');
 :root{--v:#8b0000;--d:#f1c40f;--c:#fdfbf7}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Poppins',sans-serif;background:radial-gradient(circle at top,#5e0b0b,#2c0404);color:var(--c);overflow-x:hidden;min-height:100vh}
+body{font-family:sans-serif;background:radial-gradient(circle at top,#5e0b0b,#2c0404);color:var(--c);overflow-x:hidden;min-height:100vh}
 .snowflake{position:fixed;top:-10px;color:#fff;user-select:none;z-index:1000;pointer-events:none;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(105vh)}}
 .av{background:rgba(241,196,15,.15);border-bottom:1px solid rgba(241,196,15,.4);color:var(--d);text-align:center;padding:8px 15px;font-size:.85rem}
@@ -99,13 +98,20 @@ function onYouTubeIframeAPIReady(){
   });
 }
 function ini(){
-  var p='https://';
-  var b=p+'i.ibb.co/';
+  var lk=document.createElement('link');
+  lk.rel='stylesheet';
+  lk.href=atob('aHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbS9jc3MyP2ZhbWlseT1HcmVhdCtWaWJlcyZmYW1pbHk9UG9wcGluczp3Z2h0QDMwMDs0MDA7NjAwJmRpc3BsYXk9c3dhcA==');
+  document.head.appendChild(lk);
+  document.body.style.fontFamily="'Poppins',sans-serif";
+
+  var b=atob('aHR0cHM6Ly9pLmliYi5jby8=');
   var c=['kj76rGQ/IMG-20261112-WA0087.jpg','LhqSrqXd/foto-4.jpg','RTKxCDz7/foto-6.jpg','8g38g4MZ/IMG-20261221-WA0011.jpg','ccm6cSs5/IMG-20261221-WA0016.jpg','KpXyMZNT/WA-1796849915461.jpg'];
   for(var i=0;i<6;i++)document.getElementById('f'+(i+1)).src=b+c[i];
+
   var t=document.createElement('script');
-  t.src=p+'www.you'+'https://tube.com';
+  t.src=atob('aHR0cHM6Ly93d3cueW91dHViZS5jb20vaWZyYW1lX2FwaQ==');
   document.head.appendChild(t);
+
   var d0=new Date(2021,1,28,0,0,0);
   setInterval(function(){
     var ag=new Date(),a=ag.getFullYear()-d0.getFullYear(),m=ag.getMonth()-d0.getMonth(),d=ag.getDate()-d0.getDate(),hr=ag.getHours()-d0.getHours(),mn=ag.getMinutes()-d0.getMinutes(),s=ag.getSeconds()-d0.getSeconds();
@@ -117,6 +123,7 @@ function ini(){
     document.getElementById('minutos').innerText=String(mn).padStart(2,'0');
     document.getElementById('segundos').innerText=String(s).padStart(2,'0');
   },1000);
+
   setInterval(function(){
     var f=document.createElement('div');
     f.className='snowflake';
