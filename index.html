@@ -5,162 +5,77 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Feliz Natal, Rayssa ❤️</title>
 <style>
-:root { --vermelho: #8b0000; --dourado: #f1c40f; --creme: #fdfbf7; }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: sans-serif; background: radial-gradient(circle at top, #5e0b0b, #2c0404); color: var(--creme); overflow-x: hidden; min-height: 100vh; }
-.snowflake { position: fixed; top: -10px; color: #fff; user-select: none; z-index: 1000; pointer-events: none; animation: fall linear infinite; }
-@keyframes fall { to { transform: translateY(105vh); } }
-header { text-align: center; padding: 50px 20px 20px; }
-header h1 { font-family: 'Great Vibes', cursive, serif; font-size: 3.8rem; color: var(--dourado); text-shadow: 2px 2px 8px rgba(0,0,0,0.6); }
-header p { font-size: 1.05rem; font-weight: 300; max-width: 600px; margin: 10px auto 0; color: #f5e6e6; }
-.timer-section { max-width: 800px; margin: 25px auto; padding: 20px; background: rgba(0,0,0,0.35); border: 1px solid rgba(241,196,15,0.4); border-radius: 16px; text-align: center; }
-.timer-title { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 2px; color: var(--dourado); margin-bottom: 15px; font-weight: 600; }
-.timer-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-.timer-box { background: rgba(139,0,0,0.6); border: 1px solid rgba(241,196,15,0.3); padding: 12px 5px; border-radius: 10px; }
-.timer-box span { display: block; font-size: 1.6rem; font-weight: 600; color: #fff; }
-.timer-box small { font-size: 0.7rem; color: #f5e6e6; text-transform: uppercase; }
-.timer-sub { margin-top: 12px; font-size: 0.85rem; color: #d4a5a5; }
-.gallery { max-width: 1100px; margin: 30px auto; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
-.polaroid { background: #fff; padding: 12px 12px 35px; border-radius: 4px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); text-align: center; color: #333; transition: 0.3s; }
-.polaroid:nth-child(odd) { transform: rotate(-2deg); }
-.polaroid:nth-child(even) { transform: rotate(2deg); }
-.polaroid:hover { transform: scale(1.04) rotate(0deg); }
-.polaroid img { width: 100%; height: 300px; object-fit: cover; border-radius: 2px; background: #eee; }
-.polaroid p { font-family: 'Great Vibes', cursive, serif; font-size: 1.7rem; margin-top: 12px; color: var(--vermelho); }
-.letter-sec { text-align: center; padding: 30px 20px 80px; }
-.btn { background: linear-gradient(45deg, var(--dourado), #e67e22); color: #2c0404; border: none; padding: 15px 30px; font-size: 1.05rem; font-weight: 600; border-radius: 50px; cursor: pointer; }
-.carta { display: none; max-width: 650px; margin: 30px auto 0; background: var(--creme); color: #2c2c2c; padding: 35px 25px; border-radius: 12px; border: 3px solid var(--dourado); text-align: left; line-height: 1.7; }
-.carta h2 { font-family: 'Great Vibes', cursive, serif; font-size: 2.6rem; color: var(--vermelho); text-align: center; margin-bottom: 15px; }
-.carta p { margin-bottom: 14px; }
-.assinatura { text-align: right; font-family: 'Great Vibes', cursive, serif; font-size: 2.1rem; color: var(--vermelho); margin-top: 20px; }
-.music-btn { position: fixed; bottom: 20px; right: 20px; background: rgba(139, 0, 0, 0.95); color: var(--dourado); border: 2px solid var(--dourado); padding: 12px 18px; border-radius: 50px; font-size: 0.9rem; font-weight: bold; cursor: pointer; z-index: 2000; box-shadow: 0 4px 15px rgba(0,0,0,0.6); }
-footer { text-align: center; padding: 20px; font-size: 0.85rem; color: #d4a5a5; border-top: 1px solid rgba(255,255,255,0.1); }
-@media (max-width: 650px) { .timer-section { margin: 20px 15px; } .timer-grid { grid-template-columns: repeat(3, 1fr); } }
+:root{--v:#8b0000;--d:#f1c40f;--c:#fdfbf7}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:sans-serif;background:radial-gradient(circle at top,#5e0b0b,#2c0404);color:var(--c);overflow-x:hidden;min-height:100vh}
+.snowflake{position:fixed;top:-10px;color:#fff;user-select:none;z-index:1000;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
+.aviso{background:rgba(241,196,15,.15);border-bottom:1px solid rgba(241,196,15,.4);color:var(--d);text-align:center;padding:8px 15px;font-size:.85rem}
+header{text-align:center;padding:40px 20px 20px}
+header h1{font-family:'Great Vibes',cursive,serif;font-size:3.8rem;color:var(--d);text-shadow:2px 2px 8px rgba(0,0,0,.6)}
+header p{font-size:1.05rem;font-weight:300;max-width:600px;margin:10px auto 0;color:#f5e6e6}
+.timer{max-width:800px;margin:25px auto;padding:20px;background:rgba(0,0,0,.35);border:1px solid rgba(241,196,15,.4);border-radius:16px;text-align:center}
+.tt{font-size:.95rem;text-transform:uppercase;letter-spacing:2px;color:var(--d);margin-bottom:15px;font-weight:600}
+.tg{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.tb{background:rgba(139,0,0,.6);border:1px solid rgba(241,196,15,.3);padding:12px 5px;border-radius:10px}
+.tb span{display:block;font-size:1.6rem;font-weight:600;color:#fff}
+.tb small{font-size:.7rem;color:#f5e6e6;text-transform:uppercase}
+.ts{margin-top:12px;font-size:.85rem;color:#d4a5a5}
+.gal{max-width:1100px;margin:30px auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px}
+.pol{background:#fff;padding:12px 12px 35px;border-radius:4px;box-shadow:0 10px 25px rgba(0,0,0,.5);text-align:center;color:#333;transition:.3s}
+.pol:nth-child(odd){transform:rotate(-2deg)}
+.pol:nth-child(even){transform:rotate(2deg)}
+.pol:hover{transform:scale(1.04) rotate(0deg)}
+.pol img{width:100%;height:300px;object-fit:cover;border-radius:2px;background:#eee}
+.pol p{font-family:'Great Vibes',cursive,serif;font-size:1.7rem;margin-top:12px;color:var(--v)}
+.lsec{text-align:center;padding:30px 20px 80px}
+.btn{background:linear-gradient(45deg,var(--d),#e67e22);color:#2c0404;border:none;padding:15px 30px;font-size:1.05rem;font-weight:600;border-radius:50px;cursor:pointer}
+.carta{display:none;max-width:650px;margin:30px auto 0;background:var(--c);color:#2c2c2c;padding:35px 25px;border-radius:12px;border:3px solid var(--d);text-align:left;line-height:1.7}
+.carta h2{font-family:'Great Vibes',cursive,serif;font-size:2.6rem;color:var(--v);text-align:center;margin-bottom:15px}
+.carta p{margin-bottom:14px}
+.ass{text-align:right;font-family:'Great Vibes',cursive,serif;font-size:2.1rem;color:var(--v);margin-top:20px}
+.mbtn{position:fixed;bottom:20px;right:20px;background:rgba(139,0,0,.95);color:var(--d);border:2px solid var(--d);padding:12px 18px;border-radius:50px;font-size:.9rem;font-weight:bold;cursor:pointer;z-index:2000;box-shadow:0 4px 15px rgba(0,0,0,.6)}
+#pw{position:fixed;bottom:75px;right:20px;width:200px;height:113px;opacity:.01;pointer-events:none;z-index:1999}
+footer{text-align:center;padding:20px;font-size:.85rem;color:#d4a5a5;border-top:1px solid rgba(255,255,255,.1)}
+@media(max-width:650px){.timer{margin:20px 15px}.tg{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
-<body onload="iniciar()" onclick="iniciarAudio()">
-<header>
-  <h1>Feliz Natal, Rayssa!</h1>
-  <p>Neste Natal, o meu maior presente já está comigo todos os dias: você, meu amor.</p>
-</header>
-<section class="timer-section">
-  <div class="timer-title">❤️ Nos conhecemos há exatamente ❤️</div>
-  <div class="timer-grid">
-    <div class="timer-box"><span id="anos">0</span><small>Anos</small></div>
-    <div class="timer-box"><span id="meses">0</span><small>Meses</small></div>
-    <div class="timer-box"><span id="dias">0</span><small>Dias</small></div>
-    <div class="timer-box"><span id="horas">0</span><small>Horas</small></div>
-    <div class="timer-box"><span id="minutos">0</span><small>Minutos</small></div>
-    <div class="timer-box"><span id="segundos">0</span><small>Segundos</small></div>
-  </div>
-  <div class="timer-sub">Desde 28 de fevereiro de 2021</div>
+<body onload="ini()" onclick="playM()">
+<div class="aviso" id="av">🎶 Toque em qualquer lugar da tela para ouvir nossa música ❤️</div>
+<header><h1>Feliz Natal, Rayssa!</h1><p>Neste Natal, o meu maior presente já está comigo todos os dias: você, meu amor.</p></header>
+<section class="timer">
+<div class="tt">❤️ Nos conhecemos há exatamente ❤️</div>
+<div class="tg">
+<div class="tb"><span id="anos">0</span><small>Anos</small></div>
+<div class="tb"><span id="meses">0</span><small>Meses</small></div>
+<div class="tb"><span id="dias">0</span><small>Dias</small></div>
+<div class="tb"><span id="horas">0</span><small>Horas</small></div>
+<div class="tb"><span id="minutos">0</span><small>Minutos</small></div>
+<div class="tb"><span id="segundos">0</span><small>Segundos</small></div>
+</div>
+<div class="ts">Desde 28 de fevereiro de 2021</div>
 </section>
-<section class="gallery">
-  <div class="polaroid"><img id="f1" alt="Foto 1"><p>Sempre juntos ❤️</p></div>
-  <div class="polaroid"><img id="f2" alt="Foto 2"><p>Nossos momentos divertidos</p></div>
-  <div class="polaroid"><img id="f3" alt="Foto 3"><p>Meu porto seguro</p></div>
-  <div class="polaroid"><img id="f4" alt="Foto 4"><p>Cada segundo ao seu lado</p></div>
-  <div class="polaroid"><img id="f5" alt="Foto 5"><p>Seus 15 anos</p></div>
-  <div class="polaroid"><img id="f6" alt="Foto 6"><p>Te amo infinitamente</p></div>
+<section class="gal">
+<div class="pol"><img id="f1" alt="Foto 1"><p>Sempre juntos ❤️</p></div>
+<div class="pol"><img id="f2" alt="Foto 2"><p>Nossos momentos divertidos</p></div>
+<div class="pol"><img id="f3" alt="Foto 3"><p>Meu porto seguro</p></div>
+<div class="pol"><img id="f4" alt="Foto 4"><p>Cada segundo ao seu lado</p></div>
+<div class="pol"><img id="f5" alt="Foto 5"><p>Seus 15 anos</p></div>
+<div class="pol"><img id="f6" alt="Foto 6"><p>Te amo infinitamente</p></div>
 </section>
-<section class="letter-sec">
-  <button class="btn" onclick="var c=document.getElementById('carta');c.style.display=c.style.display==='block'?'none':'block';c.scrollIntoView({behavior:'smooth'});">🎁 Clique para abrir sua cartinha, Rayssa</button>
-  <div class="carta" id="carta">
-    <h2>Para Rayssa, meu amor,</h2>
-    <p>Feliz Natal, minha vida! Olhando para todas essas nossas fotos e revivendo cada instante ao seu lado, a sensação que eu tenho é a de que estou vivendo um verdadeiro sonho por estar com você novamente.</p>
-    <p>Ter você de volta nos meus dias, sentir o seu abraço, ouvir a sua risada e poder cuidar de você é o maior presente que eu poderia receber neste fim de ano. Você ilumina tudo ao meu redor e faz cada momento valer a pena, Rayssa.</p>
-    <p>Que este Natal marque apenas o começo de uma nova fase ainda mais linda para nós dois, cheia de amor, cumplicidade e muitos sonhos realizados juntos. Eu te amo muito, meu amor!</p>
-    <div class="assinatura">Amor da sua vida ❤️</div>
-  </div>
+<section class="lsec">
+<button class="btn" onclick="var c=document.getElementById('carta');c.style.display=c.style.display==='block'?'none':'block';c.scrollIntoView({behavior:'smooth'});">🎁 Clique para abrir sua cartinha, Rayssa</button>
+<div class="carta" id="carta">
+<h2>Para Rayssa, meu amor,</h2>
+<p>Feliz Natal, minha vida! Olhando para todas essas nossas fotos e revivendo cada instante ao seu lado, a sensação que eu tenho é a de que estou vivendo um verdadeiro sonho por estar com você novamente.</p>
+<p>Ter você de volta nos meus dias, sentir o seu abraço, ouvir a sua risada e poder cuidar de você é o maior presente que eu poderia receber neste fim de ano. Você ilumina tudo ao meu redor e faz cada momento valer a pena, Rayssa.</p>
+<p>Que este Natal marque apenas o começo de uma nova fase ainda mais linda para nós dois, cheia de amor, cumplicidade e muitos sonhos realizados juntos. Eu te amo muito, meu amor!</p>
+<div class="ass">Amor da sua vida ❤️</div>
+</div>
 </section>
-<audio id="playerMusica" loop preload="auto"></audio>
-<button class="music-btn" id="btnMusica" onclick="event.stopPropagation(); alternarAudio();">🎵 Tocar Música</button>
+<div id="pw"><div id="ytp"></div></div>
+<button class="mbtn" id="bm" onclick="event.stopPropagation();togM()">🎵 Tocar Música</button>
 <footer>Feito com amor especialmente para Rayssa • Natal 2026 🎄</footer>
-<img src="x" onerror="
-  window.audioIniciado = false;
-  window.iniciar = function() {
-    var arquivoMp3 = 'COLE_AQUI_O_NOME_DO_ARQUIVO.mp3';
-    var audio = document.getElementById('playerMusica');
-    audio.src = 'https://' + 'files.catbox.moe/' + arquivoMp3;
-
-    var lk = document.createElement('link');
-    lk.rel = 'stylesheet';
-    lk.href = 'https://' + 'https://googleapis.com';
-    document.head.appendChild(lk);
-    document.body.style.fontFamily = 'Poppins, sans-serif';
-
-    var base = 'https://' + 'i.ibb.co/';
-    var caminhos = [
-      'kj76rGQ/IMG-20261112-WA0087.jpg',
-      'LhqSrqXd/foto-4.jpg',
-      'RTKxCDz7/foto-6.jpg',
-      '8g38g4MZ/IMG-20261221-WA0011.jpg',
-      'ccm6cSs5/IMG-20261221-WA0016.jpg',
-      'KpXyMZNT/WA-1796849915461.jpg'
-    ];
-    for (var i = 0; i < caminhos.length; i++) {
-      document.getElementById('f' + (i + 1)).src = base + caminhos[i];
-    }
-
-    var ini = new Date(2021, 1, 28, 0, 0, 0);
-    setInterval(function() {
-      var ag = new Date();
-      var a = ag.getFullYear() - ini.getFullYear();
-      var m = ag.getMonth() - ini.getMonth();
-      var d = ag.getDate() - ini.getDate();
-      var h = ag.getHours() - ini.getHours();
-      var min = ag.getMinutes() - ini.getMinutes();
-      var s = ag.getSeconds() - ini.getSeconds();
-      if (s < 0) { s += 60; min--; }
-      if (min < 0) { min += 60; h--; }
-      if (h < 0) { h += 24; d--; }
-      if (d < 0) { d += new Date(ag.getFullYear(), ag.getMonth(), 0).getDate(); m--; }
-      if (m < 0) { m += 12; a--; }
-      document.getElementById('anos').innerText = a;
-      document.getElementById('meses').innerText = m;
-      document.getElementById('dias').innerText = d;
-      document.getElementById('horas').innerText = String(h).padStart(2, '0');
-      document.getElementById('minutos').innerText = String(min).padStart(2, '0');
-      document.getElementById('segundos').innerText = String(s).padStart(2, '0');
-    }, 1000);
-
-    setInterval(function() {
-      var f = document.createElement('div');
-      f.className = 'snowflake';
-      f.innerText = '❄';
-      f.style.left = Math.random() * 100 + 'vw';
-      f.style.animationDuration = Math.random() * 3 + 4 + 's';
-      f.style.opacity = Math.random();
-      f.style.fontSize = Math.random() * 10 + 10 + 'px';
-      document.body.appendChild(f);
-      setTimeout(function() { f.remove(); }, 7000);
-    }, 250);
-  };
-
-  window.iniciarAudio = function() {
-    if (!window.audioIniciado) {
-      var audio = document.getElementById('playerMusica');
-      audio.play().then(function() {
-        window.audioIniciado = true;
-        document.getElementById('btnMusica').innerText = '⏸ Pausar Música';
-      }).catch(function() {});
-    }
-  };
-
-  window.alternarAudio = function() {
-    var audio = document.getElementById('playerMusica');
-    var btn = document.getElementById('btnMusica');
-    if (audio.paused) {
-      audio.play();
-      window.audioIniciado = true;
-      btn.innerText = '⏸ Pausar Música';
-    } else {
-      audio.pause();
-      btn.innerText = '🎵 Tocar Música';
-    }
-  };
-
-  iniciar();
-" style="display:none;">
+<img src="x" onerror="window.yt=null;window.on=false;window.onYouTubeIframeAPIReady=function(){window.yt=new YT.Player('ytp',{height:'113',width:'200',videoId:'Yd4zCDfYSFo',playerVars:{autoplay:1,loop:1,playlist:'Yd4zCDfYSFo',controls:0,playsinline:1},events:{onReady:function(e){e.target.setVolume(100);e.target.playVideo()},onStateChange:function(e){if(e.data===1){window.on=true;document.getElementById('bm').innerText='⏸ Pausar Música';var a=document.getElementById('av');if(a)a.style.display='none'}}}})};window.ini=function(){var h=String.fromCharCode(104,116,116,112,115,58,47,47);var t=document.createElement('script');t.src=h+'https://youtube.com l=document.createElement('link');l.rel='stylesheet';l.href=h+'https://googleapis.com b=h+'i.ibb.co/';var c=['kj76rGQ/IMG-20261112-WA0087.jpg','LhqSrqXd/foto-4.jpg','RTKxCDz7/foto-6.jpg','8g38g4MZ/IMG-20261221-WA0011.jpg','ccm6cSs5/IMG-20261221-WA0016.jpg','KpXyMZNT/WA-1796849915461.jpg'];for(var i=0;i<6;i++)document.getElementById('f'+(i+1)).src=b+c[i];var d0=new Date(2021,1,28,0,0,0);setInterval(function(){var ag=new Date(),a=ag.getFullYear()-d0.getFullYear(),m=ag.getMonth()-d0.getMonth(),d=ag.getDate()-d0.getDate(),hr=ag.getHours()-d0.getHours(),mn=ag.getMinutes()-d0.getMinutes(),s=ag.getSeconds()-d0.getSeconds();if(s<0){s+=60;mn--}if(mn<0){mn+=60;hr--}if(hr<0){hr+=24;d--}if(d<0){d+=new Date(ag.getFullYear(),ag.getMonth(),0).getDate();m--}if(m<0){m+=12;a--}document.getElementById('anos').innerText=a;document.getElementById('meses').innerText=m;document.getElementById('dias').innerText=d;document.getElementById('horas').innerText=String(hr).padStart(2,'0');document.getElementById('minutos').innerText=String(mn).padStart(2,'0');document.getElementById('segundos').innerText=String(s).padStart(2,'0')},1000);setInterval(function(){var f=document.createElement('div');f.className='snowflake';f.innerText='❄';f.style.left=Math.random()*100+'vw';f.style.animationDuration=Math.random()*3+4+'s';f.style.opacity=Math.random();f.style.fontSize=Math.random()*10+10+'px';document.body.appendChild(f);setTimeout(function(){f.remove()},7000)},250)};window.playM=function(){if(window.yt&&window.yt.playVideo&&!window.on){window.yt.unMute();window.yt.setVolume(100);window.yt.playVideo()}};window.togM=function(){if(!window.yt||!window.yt.playVideo)return;if(window.on){window.yt.pauseVideo();window.on=false;document.getElementById('bm').innerText='🎵 Tocar Música'}else{window.yt.unMute();window.yt.setVolume(100);window.yt.playVideo();window.on=true;document.getElementById('bm').innerText='⏸ Pausar Música'}};ini()" style="display:none;">
 </body>
 </html>
